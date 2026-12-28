@@ -1,11 +1,9 @@
 ---
 import '../styles/theme.css';
-import ProtoSwitcher from '../components/ProtoSwitcher.astro';
 
 interface Props {
   title: string;
   activeNav: 'cronograma' | 'practicas' | 'bibliografia' | 'regimen' | 'docentes' | 'recursos';
-  subpath?: string;
   curso: {
     nombre: string;
     subtitulo: string;
@@ -15,16 +13,16 @@ interface Props {
   };
 }
 
-const { title, activeNav, subpath = '', curso } = Astro.props;
+const { title, activeNav, curso } = Astro.props;
 
 const navItems = [
-  { key: 'cronograma', label: 'Cronograma', href: '/proto-a/' },
+  { key: 'cronograma', label: 'Cronograma', href: '/' },
   { key: 'clases', label: 'Clases ↗', href: curso.clasesUrl, external: true },
-  { key: 'practicas', label: 'Prácticas y TPs', href: '/proto-a/practicas/' },
-  { key: 'bibliografia', label: 'Bibliografía', href: '/proto-a/bibliografia/' },
-  { key: 'regimen', label: 'Régimen', href: '/proto-a/regimen/' },
-  { key: 'docentes', label: 'Docentes', href: '/proto-a/docentes/' },
-  { key: 'recursos', label: 'Recursos', href: '/proto-a/recursos/' },
+  { key: 'practicas', label: 'Prácticas y TPs', href: '/practicas/' },
+  { key: 'bibliografia', label: 'Bibliografía', href: '/bibliografia/' },
+  { key: 'regimen', label: 'Régimen', href: '/regimen/' },
+  { key: 'docentes', label: 'Docentes', href: '/docentes/' },
+  { key: 'recursos', label: 'Recursos', href: '/recursos/' },
 ];
 ---
 
@@ -44,7 +42,7 @@ const navItems = [
   <body>
     <header class="topbar">
       <div class="container topbar-inner">
-        <a class="brand" href="/proto-a/">
+        <a class="brand" href="/">
           <svg class="brand-icon" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
             <rect x="8" y="8" width="16" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2" />
             <rect x="12" y="12" width="8" height="8" rx="1" fill="var(--color-accent)" />
@@ -104,8 +102,6 @@ const navItems = [
         </span>
       </div>
     </footer>
-
-    <ProtoSwitcher active="a" subpath={subpath} />
   </body>
 </html>
 

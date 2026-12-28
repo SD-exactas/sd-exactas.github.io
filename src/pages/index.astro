@@ -1,241 +1,494 @@
 ---
-import '../styles/theme.css';
+import LayoutA from '../layouts/LayoutA.astro';
 import { getCourseData } from '../lib/data';
 
-const { curso } = await getCourseData();
+const { curso, novedades, cronograma } = await getCourseData();
 ---
 
-<!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Comparador de Prototipos · {curso.nombre}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <header class="idx-header">
-      <div class="idx-container">
-        <span class="idx-kicker">Iteración de plantillas · {curso.subtitulo}</span>
-        <h1>{curso.nombre}</h1>
-        <p>
-          Dos prototipos navegables construidos sobre la <strong>misma fuente de datos YAML</strong>
-          (<code>src/data/*.yaml</code>) y la paleta actual de
-          <a href={curso.clasesUrl} target="_blank" rel="noopener"><code>/clases/</code> ↗</a>.
-          Podés alternar entre ambos desde el botón flotante inferior derecho en cualquier página.
+<LayoutA title="Inicio" activeNav="cronograma" curso={curso}>
+  <!-- Hero CS61C -->
+  <section class="hero">
+    <div class="hero-main">
+      <h1>{curso.nombre}</h1>
+      <p class="hero-sub">{curso.subtitulo} · {curso.cuatrimestre}</p>
+      <p class="hero-desc">{curso.descripcion}</p>
+
+      <div class="info-strip">
+        {curso.horarios.map((h) => (
+          <div class="info-item">
+            <span class="info-label">{h.tipo}</span>
+            <span><strong>{h.dias}</strong> · {h.horario}</span>
+            <span class="info-muted">{h.aula}</span>
+          </div>
+        ))}
+        <div class="info-item">
+          <span class="info-label">Contacto y Slides</span>
+          <span>
+            Mail: <a href={`mailto:${curso.mail}`}><code>{curso.mail}</code></a>
+          </span>
+          <span>
+            Diapositivas: <a href={curso.clasesUrl} target="_blank" rel="noopener">sd-exactas.github.io/clases/ ↗</a>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-emblem" aria-hidden="true">
+      <svg viewBox="0 0 110 110" width="96" height="96">
+        <rect x="25" y="25" width="60" height="60" rx="8" fill="var(--color-header)" />
+        <rect x="37" y="37" width="36" height="36" rx="4" fill="var(--color-accent)" />
+        <text x="55" y="60" text-anchor="middle" fill="#fff" font-family="Fira Code, monospace" font-size="14" font-weight="600">SD</text>
+        <g stroke="var(--color-header)" stroke-width="4" stroke-linecap="round">
+          <path d="M38 10v15M55 10v15M72 10v15" />
+          <path d="M38 85v15M55 85v15M72 85v15" />
+          <path d="M10 38h15M10 55h15M10 72h15" />
+          <path d="M85 38h15M85 55h15M85 72h15" />
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Novedades (estilo Announcements de CS61C) -->
+  <section class="callout" aria-labelledby="novedades-heading">
+    <div class="callout-title" id="novedades-heading">
+      Novedades · Última actualización: {novedades[0]?.fecha}
+    </div>
+    <ul>
+      {novedades.map((n) => (
+        <li>
+          <span class="nov-date">{n.fecha}</span>
+          <strong>{n.titulo}:</strong> {n.detalle}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Cronograma Ancho Completo -->
+  <section class="schedule-section" aria-labelledby="cronograma-heading">
+    <div class="schedule-toolbar">
+      <div>
+        <h2 id="cronograma-heading">Cronograma</h2>
+        <p class="schedule-note">
+          Las lecturas indicadas en cada fila corresponden a la preparación de la clase o la siguiente.
+          Ver abreviaturas en <a href="/bibliografia/">Bibliografía</a>.
         </p>
       </div>
-    </header>
-
-    <main class="idx-container idx-main">
-      <div class="proto-grid">
-        <article class="proto-card">
-          <div class="proto-badge-row">
-            <span class="tag tag-oblig">Prototipo A</span>
-            <span class="tag tag-opc">Referencia: cs61c.org</span>
-          </div>
-          <h2>Estilo CS61C · Barra superior + Cronograma ancho completo</h2>
-          <p class="proto-desc">
-            Navegación horizontal fija arriba y máxima amplitud para la tabla semanal de clases,
-            diapositivas y lecturas obligatorias/opcionales.
-          </p>
-          <ul class="proto-points">
-            <li>Hero con horarios, aulas y acceso directo a <code>{curso.mail}</code> y <code>/clases/</code>.</li>
-            <li>Bloque destacado de <strong>Novedades</strong> encima del cronograma.</li>
-            <li>Tabla con botones tipo píldora <code>Slides ↗</code> y <code>PDF</code> estilo <code>/clases/</code>.</li>
-            <li>Todas las secciones: Cronograma, Prácticas/TPs, Bibliografía, Régimen, Docentes y Recursos.</li>
-          </ul>
-          <div class="proto-actions">
-            <a class="cta-primary" href="/proto-a/">Abrir Prototipo A →</a>
-            <a class="btn-pill btn-pill-secondary" href="/proto-a/bibliografia/">Ver Bibliografía</a>
-            <a class="btn-pill btn-pill-secondary" href="/proto-a/docentes/">Ver Docentes</a>
-          </div>
-        </article>
-
-        <article class="proto-card">
-          <div class="proto-badge-row">
-            <span class="tag tag-oblig">Prototipo B</span>
-            <span class="tag tag-opc">Referencia: su26.cs168.io</span>
-          </div>
-          <h2>Estilo CS168 · Sidebar persistente + Buscador + Modo oscuro</h2>
-          <p class="proto-desc">
-            Inspirado en <em>Just the Class / Just the Docs</em>: barra lateral fija con subsecciones,
-            filtro en vivo del cronograma y cambio entre modo claro y oscuro.
-          </p>
-          <ul class="proto-points">
-            <li>Barra lateral persistente ideal si el sitio va a alojar consignas y documentación extensa.</li>
-            <li><strong>Filtro en vivo</strong> en la barra superior para buscar temas, lecturas o entregas.</li>
-            <li>Botón de <strong>Modo oscuro</strong> con paleta armónica (guardado en el navegador).</li>
-            <li>Tabla compacta con links <code>Slides / PDF</code> en línea y bloques coloreados para TPs y parciales.</li>
-          </ul>
-          <div class="proto-actions">
-            <a class="cta-primary" href="/proto-b/">Abrir Prototipo B →</a>
-            <a class="btn-pill btn-pill-secondary" href="/proto-b/bibliografia/">Ver Bibliografía</a>
-            <a class="btn-pill btn-pill-secondary" href="/proto-b/docentes/">Ver Docentes</a>
-          </div>
-        </article>
+      <div class="schedule-actions">
+        <span class="legend">
+          <span class="tag tag-oblig">Obligatoria</span>
+          <span class="tag tag-opc">Opcional</span>
+        </span>
+        <a class="btn-pill btn-pill-secondary" href={`#semana-${curso.semanaActual}`}>
+          Ir a semana actual (Sem. {curso.semanaActual}) ↓
+        </a>
       </div>
+    </div>
 
-      <section class="card notes-box">
-        <h3>Notas de arquitectura</h3>
-        <ul>
-          <li>
-            <strong>Colores fáciles de cambiar:</strong> toda la paleta está centralizada al inicio de
-            <code>src/styles/theme.css</code> (variables <code>--color-header</code>, <code>--color-accent</code>, etc.).
-          </li>
-          <li>
-            <strong>Dependencias mínimas:</strong> <code>package.json</code> solo declara <code>astro</code>
-            (sin frameworks CSS ni librerías JS en cliente); el build genera HTML y CSS estático puro en <code>dist/</code>.
-          </li>
-          <li>
-            <strong>Edición entre docentes:</strong> cronograma, novedades, bibliografía, docentes, prácticas y recursos
-            viven en archivos planos <code>src/data/*.yaml</code>.
-          </li>
-        </ul>
-      </section>
-    </main>
-  </body>
-</html>
+    <div class="table-wrap">
+      <table class="cs61c-table">
+        <thead>
+          <tr>
+            <th style="width: 4.5%;">Sem.</th>
+            <th style="width: 9%;">Fecha</th>
+            <th style="width: 28%;">Teórica y Diapositivas</th>
+            <th style="width: 26.5%;">Lecturas (próx. clase)</th>
+            <th style="width: 19%;">Práctica / Lab</th>
+            <th style="width: 13%;">TP / Parcial</th>
+          </tr>
+        </thead>
+        <tbody>
+          {cronograma.map((sem) => {
+            const totalRows = sem.clases.length;
+            let skipEntrega = 0;
+            const isCurrent = sem.semana === curso.semanaActual;
+
+            return sem.clases.map((clase, idx) => {
+              let renderEntrega = true;
+              let entregaSpan = 1;
+              if (skipEntrega > 0) {
+                renderEntrega = false;
+                skipEntrega--;
+              } else if (clase.entrega) {
+                entregaSpan = Math.min(clase.entrega.rowspan ?? 1, totalRows - idx);
+                skipEntrega = entregaSpan - 1;
+              }
+
+              return (
+                <tr
+                  id={idx === 0 ? `semana-${sem.semana}` : undefined}
+                  class={isCurrent ? 'current-week' : ''}
+                >
+                  {idx === 0 && (
+                    <td class="week-cell" rowspan={totalRows}>
+                      <span class="week-num">{sem.semana}</span>
+                      {isCurrent && <span class="week-now">Actual</span>}
+                    </td>
+                  )}
+
+                  <td class="date-cell">{clase.fecha}</td>
+
+                  <td class="lecture-cell">
+                    <div class="lecture-title">
+                      {clase.teorica.numero && (
+                        <span class="lec-num">{clase.teorica.numero}</span>
+                      )}
+                      <strong>{clase.teorica.titulo}</strong>
+                    </div>
+                    {clase.teorica.subtitulo && (
+                      <div class="lecture-sub">{clase.teorica.subtitulo}</div>
+                    )}
+                    <div class="lecture-links">
+                      {clase.teorica.slides ? (
+                        <>
+                          <a
+                            class="btn-pill"
+                            href={clase.teorica.slides}
+                            target="_blank"
+                            rel="noopener"
+                          >
+                            Slides ↗
+                          </a>
+                          {clase.teorica.pdf && (
+                            <a
+                              class="btn-pill btn-pill-secondary"
+                              href={clase.teorica.pdf}
+                              target="_blank"
+                              rel="noopener"
+                            >
+                              PDF
+                            </a>
+                          )}
+                        </>
+                      ) : (
+                        <span class="tag tag-muted">Slides próximamente</span>
+                      )}
+                    </div>
+                  </td>
+
+                  <td class="readings-cell">
+                    <ul class="reading-list">
+                      {clase.lecturas.obligatorias.map((r) => (
+                        <li class="reading-item">
+                          <span class="tag tag-oblig">Oblig.</span>
+                          <span>{r}</span>
+                        </li>
+                      ))}
+                      {clase.lecturas.opcionales.map((r) => (
+                        <li class="reading-item">
+                          <span class="tag tag-opc">Opc.</span>
+                          <span>{r}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </td>
+
+                  <td class="practice-cell">
+                    {clase.practica && (
+                      <>
+                        <div class="practice-title">{clase.practica.titulo}</div>
+                        {clase.practica.detalle && (
+                          <div class="practice-sub">{clase.practica.detalle}</div>
+                        )}
+                      </>
+                    )}
+                  </td>
+
+                  {renderEntrega && (
+                    <td
+                      rowspan={entregaSpan}
+                      class={
+                        clase.entrega
+                          ? clase.entrega.tipo === 'parcial'
+                            ? 'entrega-cell entrega-exam'
+                            : 'entrega-cell entrega-tp'
+                          : 'entrega-cell'
+                      }
+                    >
+                      {clase.entrega && (
+                        <div class="entrega-box">
+                          <strong>{clase.entrega.titulo}</strong>
+                          {clase.entrega.vence && (
+                            <span
+                              class={
+                                clase.entrega.tipo === 'parcial'
+                                  ? 'tag tag-exam'
+                                  : 'tag tag-tp'
+                              }
+                            >
+                              {clase.entrega.tipo === 'parcial'
+                                ? clase.entrega.vence
+                                : `Vence ${clase.entrega.vence}`}
+                            </span>
+                          )}
+                          {clase.entrega.detalle && (
+                            <span class="entrega-detail">{clase.entrega.detalle}</span>
+                          )}
+                        </div>
+                      )}
+                    </td>
+                  )}
+                </tr>
+              );
+            });
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</LayoutA>
 
 <style>
-  .idx-container {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 1.25rem;
+  .hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.6rem;
   }
 
-  .idx-header {
-    background: var(--color-header);
-    color: var(--color-header-text);
-    padding: 2.5rem 0 2.2rem;
-    border-bottom: 4px solid var(--color-accent);
-  }
-
-  .idx-kicker {
-    display: inline-block;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--color-header-muted);
-    margin-bottom: 0.4rem;
-  }
-
-  .idx-header h1 {
+  .hero h1 {
     margin: 0;
-    font-size: 2.1rem;
+    font-size: 2.15rem;
     font-weight: 700;
+    line-height: 1.15;
   }
 
-  .idx-header p {
-    margin: 0.65rem 0 0;
-    max-width: 48rem;
-    color: var(--color-header-muted);
+  .hero-sub {
+    margin: 0.3rem 0 0.65rem;
+    font-size: 1.05rem;
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .hero-desc {
+    margin: 0 0 1rem;
+    max-width: 52rem;
+    color: var(--color-muted);
     font-size: 0.98rem;
   }
 
-  .idx-header a {
-    color: #9be8c1;
+  .hero-emblem {
+    flex-shrink: 0;
+    padding-top: 0.25rem;
   }
 
-  .idx-header code {
-    color: #ffffff;
-  }
-
-  .idx-main {
-    padding-top: 2rem;
-    padding-bottom: 3.5rem;
-  }
-
-  .proto-grid {
+  .info-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 1.25rem;
-    margin-bottom: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.75rem;
   }
 
-  .proto-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-lg);
-    padding: 1.4rem 1.5rem;
-    box-shadow: var(--shadow-sm);
+  .info-item {
     display: flex;
     flex-direction: column;
-  }
-
-  .proto-badge-row {
-    display: flex;
-    gap: 0.45rem;
-    margin-bottom: 0.65rem;
-  }
-
-  .proto-card h2 {
-    margin: 0 0 0.5rem;
-    font-size: 1.28rem;
-    line-height: 1.25;
-  }
-
-  .proto-desc {
-    margin: 0 0 0.85rem;
-    color: var(--color-muted);
-    font-size: 0.94rem;
-  }
-
-  .proto-points {
-    margin: 0 0 1.25rem;
-    padding-left: 1.2rem;
-    flex: 1;
-  }
-
-  .proto-points li {
-    margin: 0.35rem 0;
+    gap: 0.12rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 0.95rem;
     font-size: 0.9rem;
   }
 
-  .proto-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .cta-primary {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.5rem 1rem;
-    border-radius: var(--radius-sm);
-    background: var(--color-accent);
-    color: #ffffff;
+  .info-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
     font-weight: 600;
-    font-size: 0.92rem;
-    text-decoration: none;
   }
 
-  .cta-primary:hover {
-    background: var(--color-accent-hover);
-    color: #ffffff;
-    text-decoration: none;
+  .info-muted {
+    color: var(--color-muted);
+    font-size: 0.84rem;
   }
 
-  .notes-box ul {
-    margin: 0.5rem 0 0;
-    padding-left: 1.25rem;
+  .nov-date {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-accent);
+    font-weight: 600;
+    margin-right: 0.35rem;
   }
 
-  .notes-box li {
-    margin: 0.35rem 0;
-    font-size: 0.92rem;
+  .schedule-toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.85rem;
+  }
+
+  .schedule-toolbar h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .schedule-note {
+    margin: 0.2rem 0 0;
+    font-size: 0.88rem;
     color: var(--color-muted);
   }
 
-  .notes-box strong {
+  .schedule-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cs61c-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 860px;
+    font-size: 0.9rem;
+  }
+
+  .cs61c-table thead th {
+    background: var(--color-header);
+    color: var(--color-header-text);
+    text-align: left;
+    padding: 0.7rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .cs61c-table thead th:last-child {
+    border-right: none;
+  }
+
+  .cs61c-table tbody td {
+    padding: 0.72rem 0.75rem;
+    border-top: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-border);
+    vertical-align: top;
+  }
+
+  .cs61c-table tbody td:last-child {
+    border-right: none;
+  }
+
+  .cs61c-table tbody tr.current-week {
+    background: #f6fbf8;
+  }
+
+  .week-cell {
+    text-align: center;
+    vertical-align: middle !important;
+    background: var(--color-surface-alt);
+    font-weight: 700;
     color: var(--color-text);
+  }
+
+  .week-num {
+    display: block;
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .week-now {
+    display: inline-block;
+    margin-top: 0.25rem;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    padding: 0.08rem 0.32rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  .date-cell {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+  }
+
+  .lecture-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    line-height: 1.3;
+  }
+
+  .lec-num {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .lecture-sub {
+    color: var(--color-muted);
+    font-size: 0.83rem;
+    margin-top: 0.12rem;
+  }
+
+  .lecture-links {
+    margin-top: 0.45rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .practice-title {
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .practice-sub {
+    color: var(--color-muted);
+    font-size: 0.82rem;
+    margin-top: 0.15rem;
+  }
+
+  .entrega-cell {
+    vertical-align: middle !important;
+  }
+
+  .entrega-tp {
+    background: var(--tp-bg);
+  }
+
+  .entrega-exam {
+    background: var(--exam-bg);
+  }
+
+  .entrega-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    font-size: 0.86rem;
+  }
+
+  .entrega-detail {
+    font-size: 0.78rem;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 760px) {
+    .hero-emblem {
+      display: none;
+    }
   }
 </style>
