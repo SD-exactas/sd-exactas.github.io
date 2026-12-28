@@ -1,0 +1,11 @@
+---
+import LayoutB from '../layouts/LayoutB.astro';
+import PracticasContent from '../components/sections/PracticasContent.astro';
+import { getCourseData } from '../lib/data';
+
+const { curso, practicas } = await getCourseData();
+---
+
+<LayoutB title="Prácticas y TPs" activeNav="practicas" curso={curso}>
+  <PracticasContent practicas={practicas} />
+</LayoutB>

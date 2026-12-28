@@ -1,11 +1,9 @@
 ---
 import '../styles/theme.css';
-import ProtoSwitcher from '../components/ProtoSwitcher.astro';
 
 interface Props {
   title: string;
   activeNav: 'cronograma' | 'practicas' | 'bibliografia' | 'regimen' | 'docentes' | 'recursos';
-  subpath?: string;
   enableScheduleFilter?: boolean;
   curso: {
     nombre: string;
@@ -19,7 +17,6 @@ interface Props {
 const {
   title,
   activeNav,
-  subpath = '',
   enableScheduleFilter = false,
   curso,
 } = Astro.props;
@@ -39,7 +36,7 @@ const {
     />
     <script is:inline>
       (function () {
-        const saved = localStorage.getItem('sd-proto-b-theme');
+        const saved = localStorage.getItem('sd-theme');
         if (saved === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
@@ -51,7 +48,7 @@ const {
       <!-- Sidebar persistente (estilo Just the Docs / CS168) -->
       <aside id="sidebar-b" class="sidebar" aria-label="Menú de la materia">
         <div class="sidebar-head">
-          <a class="side-brand" href="/proto-b/">
+          <a class="side-brand" href="/">
             <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
               <rect x="8" y="8" width="16" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2" />
               <rect x="12" y="12" width="8" height="8" rx="1" fill="var(--color-accent)" />
@@ -75,7 +72,7 @@ const {
         <nav class="side-nav">
           <ul>
             <li>
-              <a href="/proto-b/" class={activeNav === 'cronograma' ? 'active' : ''}>
+              <a href="/" class={activeNav === 'cronograma' ? 'active' : ''}>
                 Inicio / Cronograma
               </a>
             </li>
@@ -85,31 +82,31 @@ const {
               </a>
             </li>
             <li class="has-children">
-              <a href="/proto-b/practicas/" class={activeNav === 'practicas' ? 'active' : ''}>
+              <a href="/practicas/" class={activeNav === 'practicas' ? 'active' : ''}>
                 Prácticas y TPs
               </a>
               <ul class="sub-list">
-                <li><a href="/proto-b/practicas/#tps">Trabajos Prácticos</a></li>
-                <li><a href="/proto-b/practicas/#guias">Guías de Ejercicios</a></li>
+                <li><a href="/practicas/#tps">Trabajos Prácticos</a></li>
+                <li><a href="/practicas/#guias">Guías de Ejercicios</a></li>
               </ul>
             </li>
             <li>
-              <a href="/proto-b/bibliografia/" class={activeNav === 'bibliografia' ? 'active' : ''}>
+              <a href="/bibliografia/" class={activeNav === 'bibliografia' ? 'active' : ''}>
                 Bibliografía
               </a>
             </li>
             <li>
-              <a href="/proto-b/regimen/" class={activeNav === 'regimen' ? 'active' : ''}>
+              <a href="/regimen/" class={activeNav === 'regimen' ? 'active' : ''}>
                 Régimen de Cursada
               </a>
             </li>
             <li>
-              <a href="/proto-b/docentes/" class={activeNav === 'docentes' ? 'active' : ''}>
+              <a href="/docentes/" class={activeNav === 'docentes' ? 'active' : ''}>
                 Docentes
               </a>
             </li>
             <li>
-              <a href="/proto-b/recursos/" class={activeNav === 'recursos' ? 'active' : ''}>
+              <a href="/recursos/" class={activeNav === 'recursos' ? 'active' : ''}>
                 Recursos
               </a>
             </li>
@@ -152,7 +149,7 @@ const {
               </div>
             ) : (
               <div class="breadcrumb">
-                <a href="/proto-b/">Sistemas Digitales</a>
+                <a href="/">Sistemas Digitales</a>
                 <span>/</span>
                 <strong>{title}</strong>
               </div>
@@ -174,8 +171,6 @@ const {
       </div>
     </div>
 
-    <ProtoSwitcher active="b" subpath={subpath} />
-
     <script is:inline>
       (function () {
         const btn = document.getElementById('theme-toggle');
@@ -190,10 +185,10 @@ const {
             const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
             if (isDark) {
               document.documentElement.removeAttribute('data-theme');
-              localStorage.setItem('sd-proto-b-theme', 'light');
+              localStorage.setItem('sd-theme', 'light');
             } else {
               document.documentElement.setAttribute('data-theme', 'dark');
-              localStorage.setItem('sd-proto-b-theme', 'dark');
+              localStorage.setItem('sd-theme', 'dark');
             }
             syncLabel();
           });

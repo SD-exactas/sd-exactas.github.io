@@ -1,0 +1,15 @@
+---
+import LayoutB from '../layouts/LayoutB.astro';
+import RegimenContent from '../components/sections/RegimenContent.astro';
+import { getCourseData } from '../lib/data';
+
+const { curso } = await getCourseData();
+---
+
+<LayoutB title="Régimen de cursada" activeNav="regimen" curso={curso}>
+  <RegimenContent
+    cuatrimestre={curso.cuatrimestre}
+    mail={curso.mail}
+    horarios={curso.horarios}
+  />
+</LayoutB>
