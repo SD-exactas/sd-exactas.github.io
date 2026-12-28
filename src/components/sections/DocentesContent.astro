@@ -1,0 +1,80 @@
+---
+interface Props {
+  docentes: Array<{
+    id: string;
+    grupo: 'Profesores' | 'Jefes de Trabajos Prácticos' | 'Ayudantes';
+    nombre: string;
+    rol: string;
+    consultas?: string;
+    iniciales: string;
+  }>;
+  mail: string;
+}
+
+const { docentes, mail } = Astro.props;
+const grupos = ['Profesores', 'Jefes de Trabajos Prácticos', 'Ayudantes'] as const;
+---
+
+<header class="page-header">
+  <h1>Docentes</h1>
+  <p>Equipo docente de la materia y canales de consulta.</p>
+</header>
+
+<div class="callout">
+  <div class="callout-title">Contacto y consultas administrativas</div>
+  <p style="margin: 0; font-size: 0.93rem;">
+    Para consultas de cursada, inasistencias, entregas o temas administrativos, escribinos siempre a
+    <a href={`mailto:${mail}`}><strong><code>{mail}</code></strong></a> para que todo el equipo docente pueda ver y responder tu mensaje.
+  </p>
+</div>
+
+{grupos.map((grupo) => {
+  const miembros = docentes.filter((d) => d.grupo === grupo);
+  if (miembros.length === 0) return null;
+  return (
+    <section class="section-block">
+      <h2>{grupo}</h2>
+      <div class="card-grid">
+        {miembros.map((d) => (
+          <article class="card staff-card">
+            <div class="avatar" aria-hidden="true">{d.iniciales}</div>
+            <div>
+              <h3>{d.nombre}</h3>
+              <div class="staff-role">{d.rol}</div>
+              {d.consultas && <p class="staff-hours">Consultas: {d.consultas}</p>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+})}
+
+<style>
+  .staff-card {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+  }
+  .avatar {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--color-header);
+    color: var(--color-header-text);
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+  .staff-role {
+    font-size: 0.88rem;
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+  .staff-hours {
+    margin-top: 0.2rem !important;
+    font-size: 0.84rem !important;
+  }
+</style>

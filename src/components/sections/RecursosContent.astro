@@ -1,0 +1,57 @@
+---
+interface Props {
+  recursos: Array<{
+    id: string;
+    categoria: string;
+    nombre: string;
+    descripcion: string;
+    enlace: string;
+    etiqueta?: string;
+  }>;
+}
+
+const { recursos } = Astro.props;
+const categorias = [...new Set(recursos.map((r) => r.categoria))];
+---
+
+<header class="page-header">
+  <h1>Recursos y Herramientas</h1>
+  <p>Simuladores, material complementario y enlaces útiles para la cursada.</p>
+</header>
+
+<div class="callout">
+  <div class="callout-title">Atajos en las presentaciones de <code>/clases/</code></div>
+  <p style="margin: 0; font-size: 0.93rem;">
+    Dentro de cualquier diapositiva interactiva podés usar <kbd>→</kbd> y <kbd>←</kbd> para avanzar y volver,
+    <kbd>m</kbd> para abrir el menú de secciones y <kbd>f</kbd> para pantalla completa.
+  </p>
+</div>
+
+{categorias.map((cat) => (
+  <section class="section-block">
+    <h2>{cat}</h2>
+    <div class="card-grid">
+      {recursos
+        .filter((r) => r.categoria === cat)
+        .map((r) => (
+          <article class="card">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <h3 style="margin: 0;">{r.nombre}</h3>
+              {r.etiqueta && <span class="tag tag-opc">{r.etiqueta}</span>}
+            </div>
+            <p>{r.descripcion}</p>
+            <div style="margin-top: 0.8rem;">
+              <a
+                class="btn-pill"
+                href={r.enlace}
+                target={r.enlace.startsWith('mailto:') ? undefined : '_blank'}
+                rel={r.enlace.startsWith('mailto:') ? undefined : 'noopener'}
+              >
+                {r.enlace.startsWith('mailto:') ? 'Escribir correo' : 'Abrir recurso ↗'}
+              </a>
+            </div>
+          </article>
+        ))}
+    </div>
+  </section>
+))}

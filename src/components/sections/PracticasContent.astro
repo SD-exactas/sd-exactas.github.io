@@ -1,0 +1,100 @@
+---
+interface Props {
+  practicas: Array<{
+    id: string;
+    tipo: 'guia' | 'tp';
+    numero: string;
+    titulo: string;
+    tema: string;
+    fechaEntrega?: string;
+    estado: 'disponible' | 'proximamente';
+    descripcion: string;
+    recursos: Array<{ etiqueta: string; url: string }>;
+  }>;
+}
+
+const { practicas } = Astro.props;
+const guias = practicas.filter((p) => p.tipo === 'guia');
+const tps = practicas.filter((p) => p.tipo === 'tp');
+---
+
+<header class="page-header">
+  <h1>Prácticas y Trabajos Prácticos</h1>
+  <p>Guías de ejercicios semanales, laboratorios y enunciados de trabajos prácticos.</p>
+</header>
+
+<section class="section-block" id="tps">
+  <h2>Trabajos Prácticos</h2>
+  <div class="card-grid">
+    {tps.map((tp) => (
+      <article class="card tp-card" id={tp.id}>
+        <div class="card-top">
+          <span class="tag tag-tp">{tp.numero}</span>
+          {tp.fechaEntrega && <span class="tag tag-exam">Entrega: {tp.fechaEntrega}</span>}
+          {tp.estado === 'proximamente' && <span class="tag tag-muted">Próximamente</span>}
+        </div>
+        <h3>{tp.titulo}</h3>
+        <div class="topic">{tp.tema}</div>
+        <p>{tp.descripcion}</p>
+        {tp.recursos.length > 0 && (
+          <div class="card-actions">
+            {tp.recursos.map((r) => (
+              <a class="btn-pill" href={r.url} target="_blank" rel="noopener">{r.etiqueta}</a>
+            ))}
+          </div>
+        )}
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="section-block" id="guias">
+  <h2>Guías de Ejercicios</h2>
+  <div class="card-grid">
+    {guias.map((g) => (
+      <article class="card" id={g.id}>
+        <div class="card-top">
+          <span class="tag tag-oblig">{g.numero}</span>
+          <span class="tag tag-muted">
+            {g.estado === 'disponible' ? 'Disponible' : 'Próximamente'}
+          </span>
+        </div>
+        <h3>{g.titulo}</h3>
+        <div class="topic">{g.tema}</div>
+        <p>{g.descripcion}</p>
+        {g.recursos.length > 0 && (
+          <div class="card-actions">
+            {g.recursos.map((r) => (
+              <a class="btn-pill" href={r.url} target="_blank" rel="noopener">
+                {r.etiqueta} ↗
+              </a>
+            ))}
+          </div>
+        )}
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.55rem;
+  }
+  .topic {
+    font-size: 0.85rem;
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+  .card-actions {
+    margin-top: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .tp-card {
+    border-top: 3px solid var(--color-accent);
+  }
+</style>

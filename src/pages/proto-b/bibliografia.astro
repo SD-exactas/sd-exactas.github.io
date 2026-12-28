@@ -1,0 +1,11 @@
+---
+import LayoutB from '../../layouts/LayoutB.astro';
+import BibliografiaContent from '../../components/sections/BibliografiaContent.astro';
+import { getCourseData } from '../../lib/data';
+
+const { curso, bibliografia } = await getCourseData();
+---
+
+<LayoutB title="Bibliografía" activeNav="bibliografia" subpath="bibliografia" curso={curso}>
+  <BibliografiaContent bibliografia={bibliografia} />
+</LayoutB>

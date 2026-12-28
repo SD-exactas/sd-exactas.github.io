@@ -1,0 +1,11 @@
+---
+import LayoutB from '../../layouts/LayoutB.astro';
+import DocentesContent from '../../components/sections/DocentesContent.astro';
+import { getCourseData } from '../../lib/data';
+
+const { curso, docentes } = await getCourseData();
+---
+
+<LayoutB title="Docentes" activeNav="docentes" subpath="docentes" curso={curso}>
+  <DocentesContent docentes={docentes} mail={curso.mail} />
+</LayoutB>

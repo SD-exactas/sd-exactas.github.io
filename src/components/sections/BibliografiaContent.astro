@@ -1,0 +1,102 @@
+---
+interface Props {
+  bibliografia: Array<{
+    id: string;
+    categoria: 'principal' | 'complementaria' | 'referencia';
+    sigla: string;
+    titulo: string;
+    autores: string;
+    editorial: string;
+    edicion: string;
+    notas: string;
+    enlace?: string;
+  }>;
+}
+
+const { bibliografia } = Astro.props;
+
+const grupos = [
+  {
+    key: 'principal' as const,
+    titulo: 'Bibliografía principal',
+    desc: 'Textos base referenciados semana a semana en las lecturas obligatorias del cronograma.',
+  },
+  {
+    key: 'complementaria' as const,
+    titulo: 'Bibliografía complementaria',
+    desc: 'Libros recomendados para profundizar temas puntuales o resolver ejercicios extra.',
+  },
+  {
+    key: 'referencia' as const,
+    titulo: 'Material de referencia',
+    desc: 'Especificaciones técnicas y documentación de consulta rápida.',
+  },
+];
+---
+
+<header class="page-header">
+  <h1>Bibliografía</h1>
+  <p>
+    Cada libro incluye una abreviatura (por ejemplo <code>[H&amp;H] §2.1</code>)
+    utilizada en la columna de lecturas del cronograma.
+  </p>
+</header>
+
+{grupos.map((grupo) => {
+  const items = bibliografia.filter((b) => b.categoria === grupo.key);
+  return (
+    <section class="section-block">
+      <h2>{grupo.titulo}</h2>
+      <p style="margin: -0.45rem 0 1rem; color: var(--color-muted); font-size: 0.93rem;">
+        {grupo.desc}
+      </p>
+      <div class="bib-list">
+        {items.map((item) => (
+          <article class="card bib-card" id={item.id}>
+            <div class="bib-head">
+              <span class="tag tag-oblig bib-sigla">[{item.sigla}]</span>
+              <h3>{item.titulo}</h3>
+            </div>
+            <div class="bib-meta">
+              <strong>{item.autores}</strong> · {item.editorial} · {item.edicion}
+            </div>
+            <p>{item.notas}</p>
+            {item.enlace && (
+              <div style="margin-top: 0.7rem;">
+                <a class="btn-pill" href={item.enlace} target="_blank" rel="noopener">
+                  Sitio del libro ↗
+                </a>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+})}
+
+<style>
+  .bib-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .bib-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .bib-head h3 {
+    margin: 0;
+  }
+  .bib-sigla {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+  .bib-meta {
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    color: var(--color-text);
+  }
+</style>

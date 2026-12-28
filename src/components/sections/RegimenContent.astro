@@ -1,0 +1,65 @@
+---
+interface Props {
+  cuatrimestre: string;
+  mail: string;
+  horarios: Array<{
+    tipo: string;
+    dias: string;
+    horario: string;
+    aula: string;
+  }>;
+}
+
+const { cuatrimestre, mail, horarios } = Astro.props;
+---
+
+<header class="page-header">
+  <h1>Régimen de Cursada y Evaluaciones</h1>
+  <p>Condiciones de aprobación, instancias evaluatorias y pautas generales ({cuatrimestre}).</p>
+</header>
+
+<article class="prose">
+  <h2>Formato de clases</h2>
+  <p>
+    La materia se cursa con modalidad presencial combinando clases teóricas, resolución de guías prácticas
+    y sesiones de laboratorio con simuladores de hardware.
+  </p>
+  <ul>
+    {horarios.map((h) => (
+      <li>
+        <strong>{h.tipo}:</strong> {h.dias}, {h.horario} ({h.aula}).
+      </li>
+    ))}
+  </ul>
+  <p>
+    Se recomienda completar las <strong>lecturas obligatorias</strong> indicadas en el cronograma antes de
+    cada encuentro para aprovechar mejor la discusión en clase.
+  </p>
+
+  <h2>Instancias evaluatorias</h2>
+  <ul>
+    <li><strong>Dos exámenes parciales presenciales</strong> (con sus respectivas instancias de recuperatorio al finalizar el cuatrimestre).</li>
+    <li><strong>Trabajos prácticos grupales</strong> con entrega de código/circuitos, informe breve y coloquio de defensa.</li>
+    <li><strong>Examen final</strong> (en las fechas del calendario oficial de FCEN - UBA) una vez aprobados los trabajos prácticos.</li>
+  </ul>
+
+  <h2>Aprobación de los trabajos prácticos (T.P.)</h2>
+  <p>Para aprobar la cursada (firma de T.P.) es necesario:</p>
+  <ol>
+    <li>Aprobar los dos exámenes parciales (o sus recuperatorios correspondientes).</li>
+    <li>Entregar y aprobar todos los trabajos prácticos obligatorios en tiempo y forma.</li>
+  </ol>
+
+  <h2>Integridad académica</h2>
+  <p>
+    Los trabajos prácticos pueden discutirse conceptualmente entre grupos, pero los circuitos, código HDL,
+    ensamblador e informes entregados deben ser de autoría propia de cada grupo. Cualquier fuente externa
+    o herramienta utilizada debe citarse explícitamente.
+  </p>
+
+  <h2>Consultas y casos particulares</h2>
+  <p>
+    Ante superposiciones horarias, justificaciones médicas o dudas sobre las condiciones de cursada,
+    escribir con anticipación a <a href={`mailto:${mail}`}><code>{mail}</code></a>.
+  </p>
+</article>

@@ -1,0 +1,52 @@
+- id: "guia-1"
+  tipo: "guia"
+  numero: "Guía 1"
+  titulo: "Representación de la información"
+  tema: "Sistemas numéricos, complemento a 2, rangos y overflow"
+  estado: "disponible"
+  descripcion: "Ejercicios de conversión entre bases, aritmética en complemento a 2 y codificación binaria."
+  recursos:
+    - etiqueta: "Slides relacionadas (01)"
+      url: "https://sd-exactas.github.io/clases/01-sistemas-digitales/"
+
+- id: "guia-2"
+  tipo: "guia"
+  numero: "Guía 2"
+  titulo: "Lógica combinacional"
+  tema: "Álgebra de Boole, formas canónicas, Karnaugh y bloques MSI"
+  estado: "disponible"
+  descripcion: "Diseño y simplificación de funciones lógicas con multiplexores, decodificadores y sumadores."
+  recursos:
+    - etiqueta: "Slides relacionadas (02)"
+      url: "https://sd-exactas.github.io/clases/02-combinacionales/"
+
+- id: "guia-3"
+  tipo: "guia"
+  numero: "Guía 3"
+  titulo: "Lógica secuencial y FSM"
+  tema: "Latches, flip-flops, registros, temporización y máquinas de estados"
+  estado: "disponible"
+  descripcion: "Análisis temporal (setup/hold) y diseño de máquinas de Moore y Mealy."
+  recursos:
+    - etiqueta: "Slides relacionadas (03a)"
+      url: "https://sd-exactas.github.io/clases/03-a-secuenciales/"
+
+- id: "tp-1"
+  tipo: "tp"
+  numero: "TP 1"
+  titulo: "Diseño y verificación de una ALU"
+  tema: "Lógica combinacional, bloques aritméticos y simulación"
+  fechaEntrega: "Viernes 18/09 · 23:59"
+  estado: "proximamente"
+  descripcion: "Construcción de una Unidad Aritmético-Lógica completa con banderas de estado y batería de tests automatizados."
+  recursos: []
+
+- id: "tp-2"
+  tipo: "tp"
+  numero: "TP 2"
+  titulo: "Microarquitectura de un procesador"
+  tema: "Datapath, unidad de control, memoria e instrucciones"
+  fechaEntrega: "Viernes 16/10 · 23:59"
+  estado: "proximamente"
+  descripcion: "Integración de camino de datos y control capaz de ejecutar programas sobre un subconjunto de instrucciones."
+  recursos: []

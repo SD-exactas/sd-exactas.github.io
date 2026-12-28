@@ -1,0 +1,20 @@
+- id: "nov-1"
+  fecha: "24/08"
+  tipo: "material"
+  titulo: "Publicadas las diapositivas de Lógica Secuencial (03a)"
+  detalle: "Ya están disponibles tanto la presentación interactiva como el PDF en el repositorio de clases. Revisar la lectura obligatoria antes del martes."
+  destacada: true
+
+- id: "nov-2"
+  fecha: "20/08"
+  tipo: "entrega"
+  titulo: "TP 1: Unidad Aritmético-Lógica (ALU)"
+  detalle: "El enunciado del primer trabajo práctico se habilita en la semana 3. La entrega es en grupos de hasta 3 integrantes y vence el viernes 18/09."
+  destacada: true
+
+- id: "nov-3"
+  fecha: "14/08"
+  tipo: "info"
+  titulo: "Consultas y canal oficial de la materia"
+  detalle: "Toda consulta administrativa, de cursada o sobre entregas se centraliza por correo en sd-doc@dc.uba.ar."
+  destacada: true

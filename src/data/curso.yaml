@@ -1,0 +1,17 @@
+actual:
+  nombre: "Sistemas Digitales"
+  subtitulo: "Departamento de Computación · FCEN - UBA"
+  cuatrimestre: "2.° Cuatrimestre 2026"
+  semanaActual: 2
+  mail: "sd-doc@dc.uba.ar"
+  clasesUrl: "https://sd-exactas.github.io/clases/"
+  descripcion: "Fundamentos de diseño digital, representación de la información, circuitos combinacionales y secuenciales, microarquitectura y organización de computadoras."
+  horarios:
+    - tipo: "Teóricas"
+      dias: "Martes y Jueves"
+      horario: "17:00 – 19:00"
+      aula: "Pabellón 0+∞ · Aula a confirmar"
+    - tipo: "Prácticas y Laboratorio"
+      dias: "Martes y Jueves"
+      horario: "19:00 – 21:00"
+      aula: "Pabellón 0+∞ · Lab. a confirmar"

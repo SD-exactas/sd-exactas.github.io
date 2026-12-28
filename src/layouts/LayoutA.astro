@@ -1,0 +1,277 @@
+---
+import '../styles/theme.css';
+import ProtoSwitcher from '../components/ProtoSwitcher.astro';
+
+interface Props {
+  title: string;
+  activeNav: 'cronograma' | 'practicas' | 'bibliografia' | 'regimen' | 'docentes' | 'recursos';
+  subpath?: string;
+  curso: {
+    nombre: string;
+    subtitulo: string;
+    cuatrimestre: string;
+    mail: string;
+    clasesUrl: string;
+  };
+}
+
+const { title, activeNav, subpath = '', curso } = Astro.props;
+
+const navItems = [
+  { key: 'cronograma', label: 'Cronograma', href: '/proto-a/' },
+  { key: 'clases', label: 'Clases ↗', href: curso.clasesUrl, external: true },
+  { key: 'practicas', label: 'Prácticas y TPs', href: '/proto-a/practicas/' },
+  { key: 'bibliografia', label: 'Bibliografía', href: '/proto-a/bibliografia/' },
+  { key: 'regimen', label: 'Régimen', href: '/proto-a/regimen/' },
+  { key: 'docentes', label: 'Docentes', href: '/proto-a/docentes/' },
+  { key: 'recursos', label: 'Recursos', href: '/proto-a/recursos/' },
+];
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {curso.nombre}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="/proto-a/">
+          <svg class="brand-icon" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+            <rect x="8" y="8" width="16" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2" />
+            <rect x="12" y="12" width="8" height="8" rx="1" fill="var(--color-accent)" />
+            <path d="M12 3v5M16 3v5M20 3v5M12 24v5M16 24v5M20 24v5M3 12h5M3 16h5M3 20h5M24 12h5M24 16h5M24 20h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span class="brand-text">
+            <strong>{curso.nombre}</strong>
+            <span class="brand-term">{curso.cuatrimestre}</span>
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-a-menu"
+          aria-label="Abrir menú de navegación"
+          onclick="const m=document.getElementById('nav-a-menu');const open=m.classList.toggle('open');this.setAttribute('aria-expanded',String(open));"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <nav id="nav-a-menu" class="topnav" aria-label="Navegación principal">
+          <ul>
+            {navItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class={activeNav === item.key ? 'active' : ''}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a class="nav-mail" href={`mailto:${curso.mail}`}>
+            {curso.mail}
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span><strong>{curso.nombre}</strong> · {curso.subtitulo}</span>
+        <span>
+          Consultas: <a href={`mailto:${curso.mail}`}>{curso.mail}</a> ·
+          <a href={curso.clasesUrl} target="_blank" rel="noopener">Diapositivas (/clases/)</a>
+        </span>
+      </div>
+    </footer>
+
+    <ProtoSwitcher active="a" subpath={subpath} />
+  </body>
+</html>
+
+<style>
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  .topbar {
+    background: var(--color-header);
+    color: var(--color-header-text);
+    border-bottom: 3px solid var(--color-accent);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.85rem;
+    flex-wrap: wrap;
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--color-header-text);
+    text-decoration: none;
+  }
+
+  .brand:hover {
+    color: var(--color-header-text);
+    text-decoration: none;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-text strong {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .brand-term {
+    font-size: 0.74rem;
+    color: var(--color-header-muted);
+  }
+
+  .nav-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: var(--color-header-text);
+    border-radius: var(--radius-sm);
+    padding: 0.3rem 0.45rem;
+    cursor: pointer;
+  }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .topnav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    flex-wrap: wrap;
+  }
+
+  .topnav a {
+    display: inline-block;
+    color: var(--color-header-muted);
+    padding: 0.4rem 0.68rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+
+  .topnav a:hover,
+  .topnav a.active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    text-decoration: none;
+  }
+
+  .topnav a.active {
+    box-shadow: inset 0 -2px 0 var(--color-accent);
+  }
+
+  .nav-mail {
+    font-family: var(--font-mono);
+    font-size: 0.8rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff !important;
+    white-space: nowrap;
+  }
+
+  .nav-mail:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent) !important;
+  }
+
+  .main-content {
+    padding-top: 2rem;
+    padding-bottom: 4.5rem;
+    min-height: calc(100vh - 8rem);
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+    padding: 1.2rem 0 2.5rem;
+    font-size: 0.86rem;
+    color: var(--color-muted);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  @media (max-width: 960px) {
+    .nav-toggle {
+      display: inline-flex;
+    }
+    .topnav {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0.6rem 0 0.4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .topnav.open {
+      display: flex;
+    }
+    .topnav ul {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
+    .topnav a {
+      width: 100%;
+    }
+  }
+</style>
